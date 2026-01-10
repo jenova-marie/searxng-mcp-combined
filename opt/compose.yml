@@ -5,7 +5,7 @@ services:
     image: searxng/searxng:latest
     restart: unless-stopped
     ports:
-      - "8888:8080"
+      - "9999:8080"
     volumes:
       - ./searxng/settings.yml:/container/etc/settings.yml:ro
     environment:
