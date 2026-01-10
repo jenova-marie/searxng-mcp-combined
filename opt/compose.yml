@@ -4,8 +4,8 @@ services:
     container_name: searxng
     image: searxng/searxng:latest
     restart: unless-stopped
-    ports:
-      - "9999:8080"
+    expose:
+      - 8080
     volumes:
       - ./searxng/settings.yml:/container/etc/settings.yml:ro
     environment:
