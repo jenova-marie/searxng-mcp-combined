@@ -1,0 +1,9 @@
+{
+  "name": "searxng",
+  "description": "Starting SearXNG services for Mnemosyne",
+  "vault": [
+    "docker-config:SearXNG",
+    "app-config:SearXNG",
+    "redis-passwords:SearXNG/JSON"
+  ]
+}

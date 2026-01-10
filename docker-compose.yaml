@@ -1,0 +1,45 @@
+services:
+  # SearXNG - Privacy-respecting metasearch engine
+  searxng:
+    container_name: searxng
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    ports:
+      - "8888:8080"
+    volumes:
+      - ./searxng/settings.yml:/container/etc/settings.yml:ro
+    environment:
+      - SEARXNG_SETTINGS_PATH=/container/etc/settings.yml
+      - SEARXNG_BASE_URL=http://localhost:8888/
+      - SEARXNG_REDIS_URL=redis://searxng:${REDIS_SEARXNG_PASSWORD}@redis.rso:6379/0
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "1"
+    extra_hosts:
+      - "redis.rso:host-gateway"
+
+  # MCP Server for SearXNG - HTTP transport
+  mcp-searxng:
+    container_name: mcp-searxng
+    image: isokoliuk/mcp-searxng:latest
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    environment:
+      - SEARXNG_URL=http://searxng:8080
+      - MCP_HTTP_PORT=3100
+    depends_on:
+      - searxng
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "1"
