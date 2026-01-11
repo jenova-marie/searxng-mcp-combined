@@ -80,11 +80,6 @@ engines:
     shortcut: gh
     disabled: false
 
-  - name: stackoverflow
-    engine: stackoverflow
-    shortcut: st
-    disabled: false
-
   - name: arxiv
     engine: arxiv
     shortcut: arx
