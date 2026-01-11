@@ -12,7 +12,7 @@ services:
       - /opt/containers/searxng:/container:ro
     environment:
       - SEARXNG_SETTINGS_PATH=/container/etc/settings.yml
-      - SEARXNG_BASE_URL=http://searxng.rso
+      - SEARXNG_BASE_URL=https://searxng.rso
       - SEARXNG_VALKEY_URL=redis://searxng:${REDIS_SEARXNG_PASSWORD}@redis.rso:6379/0
     cap_drop:
       - ALL
