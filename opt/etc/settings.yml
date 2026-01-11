@@ -38,7 +38,7 @@ ui:
   theme_args:
     simple_style: "dark"
 
-redis:
+valkey:
   prefix: "searxng:"
 
 outgoing:

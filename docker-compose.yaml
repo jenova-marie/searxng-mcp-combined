@@ -7,11 +7,11 @@ services:
     ports:
       - "8888:8080"
     volumes:
-      - ./searxng/settings.yml:/container/etc/settings.yml:ro
+      - ./opt/etc/settings.yml:/container/etc/settings.yml:ro
     environment:
       - SEARXNG_SETTINGS_PATH=/container/etc/settings.yml
       - SEARXNG_BASE_URL=http://localhost:8888/
-      - SEARXNG_REDIS_URL=redis://searxng:${REDIS_SEARXNG_PASSWORD}@redis.rso:6379/0
+      - SEARXNG_VALKEY_URL=redis://searxng:${REDIS_SEARXNG_PASSWORD}@redis.rso:6379/0
     cap_drop:
       - ALL
     cap_add:
