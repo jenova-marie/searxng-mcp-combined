@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "searxng": {
-      "type": "http",
-      "url": "https://searxng.rso/mcp"
-    }
-  }
-}

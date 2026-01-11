@@ -1,48 +1,53 @@
-# SearXNG + MCP Setup
+# SearXNG + MCP Server
 
-Private metasearch engine with Claude Code MCP integration via HTTP transport.
+Self-hosted privacy-respecting web search with MCP (Model Context Protocol) support for AI assistants.
+
+## What's Included
+
+- **SearXNG** - Privacy-respecting metasearch engine
+- **MCP Server** - HTTP transport server for AI assistant integration
 
 ## Quick Start
 
 ```bash
+# Clone the repo
+git clone https://github.com/your-username/searxng-mcp.git
+cd searxng-mcp
+
+# Copy and customize settings
+cp settings.yml.example settings.yml
+
+# Start services
 docker compose up -d
 ```
 
-## Endpoints (via Caddy with SPIRE TLS)
+## Services
 
-| URL | Description |
-|-----|-------------|
-| https://searxng.rso | Search engine UI |
-| https://searxng.rso/mcp | MCP streamable HTTP endpoint |
-| https://searxng.rso/health | MCP health check |
+| Service | Port | Description |
+|---------|------|-------------|
+| SearXNG | 8080 | Web search UI |
+| MCP Server | 3100 | MCP HTTP endpoint |
 
-## MCP Integration
+## MCP Configuration
 
-Add to your Claude Code config (`~/.claude.json` or project `.mcp.json`):
+Add to your MCP client config:
 
 ```json
 {
   "mcpServers": {
     "searxng": {
-      "type": "http",
-      "url": "https://searxng.rso/mcp"
+      "url": "http://localhost:3100/mcp"
     }
   }
 }
 ```
 
-## Available MCP Tools
+## Environment Variables
 
-- **searxng_web_search** - Web search with pagination, time filtering, language selection
-- **web_url_read** - Fetch and extract URL content as markdown
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `SEARXNG_BASE_URL` | `http://localhost:8080` | Public URL for SearXNG |
 
-## Configuration
+## License
 
-- **SearXNG settings**: `./searxng/settings.yml`
-- **Redis**: `redis.rso:6379`
-
-## Logs
-
-```bash
-docker compose logs -f
-```
+MIT
