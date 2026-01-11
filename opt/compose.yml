@@ -9,7 +9,7 @@ services:
     networks:
       - recoverysky
     volumes:
-      - /opt/containers/searxng:/container/etc/settings.yml:ro
+      - /opt/containers/searxng:/container:ro
     environment:
       - SEARXNG_SETTINGS_PATH=/container/etc/settings.yml
       - SEARXNG_BASE_URL=http://searxng.rso
